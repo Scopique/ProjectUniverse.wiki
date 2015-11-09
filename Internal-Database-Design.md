@@ -21,3 +21,8 @@ DataController holds all of the Master List\<T\> properties that are populated f
 DataController also has a few LINQ queries for custom data access, such as GetRandomStation and GetRandomJumpgate. It also contains a centralized random number generator that can be used from anywhere in the game. 
 
 Finally, DataController contains a few global properties such as currentStationID and currentSectorID which can only have one value at a time, but might need to be referenced from many locations.
+
+###Singletons are bad!
+Yes, I have heard that singletons are bad because their catch-all nature tends to invite throwing everything into the stew, which leads to difficult to trace issues and other programming bugaboos that developers like to rail against. 
+
+The thing is that instantiating a data access object every time I need to get even the most minute bit of data seems like a terrible waste of time and resources to me. I don't really know if there's any _technical_ overhead to instantiating as needed, but it's a lot easier for me to simply use a singleton pattern where I know all my data resides. 
